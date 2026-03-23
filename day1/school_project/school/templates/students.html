@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --bg-secondary: #ffffff;
+            --accent-primary: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --text-danger: #ef4444;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .navbar a:hover {
+            background: #f1f5f9;
+        }
+
+        .navbar-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-right: auto;
+            color: var(--accent-primary) !important;
+        }
+
+        .main-container {
+            flex: 1;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+            color: white;
+            background: var(--accent-primary);
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--text-danger);
+            padding: 0.5rem 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger:hover {
+            background: var(--text-danger);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .alert {
+            background: #dcfce7;
+            color: #166534;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #bbf7d0;
+            font-weight: 500;
+        }
+
+        .students-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 900px) {
+            .students-layout {
+                grid-template-columns: 350px 1fr;
+            }
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .styled-table th,
+        .styled-table td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .styled-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .student-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+        }
+
+        .student-avatar-fallback {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 2px solid var(--border-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="navbar-brand">ITI School</a>
+        <div class="navbar-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'students' %}">Students</a>
+            <a href="{% url 'contact' %}">Contact Us</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        {% if msg %}
+        <div class="alert">
+            {{ msg }}
+        </div>
+        {% endif %}
+
+        <div class="students-layout">
+            <!-- Left side: form -->
+            <div>
+                <div class="card">
+                    <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Add New Student</h2>
+
+                    <form action="#" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label class="form-label" for="name">Full Name</label>
+                            <input class="form-control" type="text" id="name" name="name" placeholder="John Doe"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="age">Age</label>
+                            <input class="form-control" type="number" id="age" name="age" placeholder="18" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input class="form-control" type="email" id="email" name="email"
+                                placeholder="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="image">Profile Picture</label>
+                            <input class="form-control" style="padding: 0.5rem;" type="file" id="image" name="image"
+                                accept="image/*">
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">
+                            Add Student
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right side: table -->
+            <div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Number of students ({{ students|length }})</h2>
+
+                {% if students %}
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Age</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    {% if student.image %}
+                                    <img src="{{ student.image.url }}" alt="photo" class="student-avatar">
+                                    {% else %}
+                                    <div class="student-avatar-fallback">{{ student.name|first|upper }}</div>
+                                    {% endif %}
+                                    <div>
+                                        <div style="font-weight: 600;">{{ student.name }}</div>
+                                        <div style="font-size: 0.85rem; color: var(--text-muted);">{{ student.email }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ student.age }}</td>
+                            <td>
+                                <a href="{% url 'student_delete' student.id %}" class="btn btn-danger">
+                                    Remove
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div
+                    style="text-align: center; padding: 4rem 2rem; background: var(--bg-secondary); border-radius: 1rem; border: 1px dashed var(--border-color); color: var(--text-muted); margin-top: 1rem;">
+                    <p>No students found. Add one using the form on the left.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
