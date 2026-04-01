@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% if msg %}
+<div class="alert alert-success">{{ msg }}</div>
+{% endif %}
+
+<form action="{% url 'subjects' %}" method="get" class="search-bar">
+    <input type="text" name="search" placeholder="Search subjects..." value="{{ search_query }}">
+    <button type="submit" class="btn">Search</button>
+    {% if search_query %}
+    <a href="{% url 'subjects' %}" class="btn btn-outline">Clear</a>
+    {% endif %}
+</form>
+
+<div class="two-col">
+    <div>
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">Add New Subject</h2>
+            <form action="#" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Subject Name</label>
+                    <input type="text" name="name" placeholder="Mathematics" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="3" placeholder="Brief description..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 8px;">Add Subject</button>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <h2 style="margin-bottom: 16px;">Subjects : {{ subjects|length }}</h2>
+        {% if subjects %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject in subjects %}
+                <tr>
+                    <td><strong>{{ subject.name }}</strong></td>
+                    <td style="color: #666;">{{ subject.description|default:"—" }}</td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <a href="{% url 'subject_update' subject.id %}" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem; border: 1px solid #ccc;">Edit</a>
+                            <a href="{% url 'subject_delete' subject.id %}" class="btn btn-danger">Remove</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color: #888; margin-top: 20px;">No subjects found</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

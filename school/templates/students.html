@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% if msg %}
+<div class="alert alert-success">{{ msg }}</div>
+{% endif %}
+
+<div class="two-col">
+    <div>
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">Add New Student</h2>
+            <form action="#" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="mostafa khalifa" required>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="age" placeholder="23" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="mostafa@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Profile Picture</label>
+                    <input type="file" name="image" accept="image/*" style="padding: 6px;">
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 8px;">Add Student</button>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <h2 style="margin-bottom: 16px;">number of students : {{ students|length }}</h2>
+        {% if students %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Age</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>
+                        {% if student.image %}
+                        <img src="{{ student.image.url }}" class="avatar">
+                        {% else %}
+                        <span class="avatar-fallback">{{ student.name|first|upper }}</span>
+                        {% endif %}
+                        <span style="margin-left: 10px;">
+                            <strong>{{ student.name }}</strong><br>
+                            <small style="color: #888;">{{ student.email }}</small>
+                        </span>
+                    </td>
+                    <td>{{ student.age }}</td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <a href="{% url 'student_update' student.id %}" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem; border: 1px solid #ccc;">Edit</a>
+                            <a href="{% url 'student_delete' student.id %}" class="btn btn-danger">Remove</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color: #888; margin-top: 20px;">we don't have any student yet</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

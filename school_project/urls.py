@@ -22,6 +22,10 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", include("school.urls")),
+    path('users/', include('users.urls')),
+    path('api/', include('school.api_urls')),
+    path('api/auth/', include('users.api_urls')),  
+    
 ]
 
 if settings.DEBUG:

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% if msg %}
+<div class="alert alert-success">{{ msg }}</div>
+{% endif %}
+
+<form action="{% url 'grades' %}" method="get" class="search-bar">
+    <input type="text" name="search" placeholder="Search by student or subject..." value="{{ search_query }}">
+    <button type="submit" class="btn">Search</button>
+    {% if search_query %}
+    <a href="{% url 'grades' %}" class="btn btn-outline">Clear</a>
+    {% endif %}
+</form>
+
+<div class="two-col">
+    <div>
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">Add Grade</h2>
+            <form action="#" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Student</label>
+                    <select name="student_id" required>
+                        <option value="">-- Select Student --</option>
+                        {% for student in all_students %}
+                        <option value="{{ student.id }}">{{ student.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select name="subject_id" required>
+                        <option value="">-- Select Subject --</option>
+                        {% for subject in all_subjects %}
+                        <option value="{{ subject.id }}">{{ subject.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Grade (0–100)</label>
+                    <input type="number" name="grade" min="0" max="100" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 8px;">Add Grade</button>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <h2 style="margin-bottom: 16px;">Grades : {{ grades|length }}</h2>
+        {% if grades %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Grade</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for grade in grades %}
+                <tr>
+                    <td><strong>{{ grade.student.name }}</strong></td>
+                    <td>{{ grade.subject.name }}</td>
+                    <td><strong>{{ grade.grade }}</strong></td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <a href="{% url 'grade_update' grade.id %}" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem; border: 1px solid #ccc;">Edit</a>
+                            <a href="{% url 'grade_delete' grade.id %}" class="btn btn-danger">Remove</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color: #888; margin-top: 20px;">No grades found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

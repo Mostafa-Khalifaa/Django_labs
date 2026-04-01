@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="text-align: center; margin-top: 60px;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 16px;">Welcome to ITI</h1>
+    <img src="{% static 'images/iti-image.jpeg' %}"
+         alt="ITI Logo" style="max-height: 180px; margin: 20px auto; display: block;">
+    <p style="font-size: 1.1rem; color: #555; margin-bottom: 32px;">
+        Hello, <strong>{{ user_name }}</strong>Welcome to the School Management System.
+    </p>
+    <a href="{% url 'students' %}" class="btn">Manage Students</a>
+    <a href="{% url 'subjects' %}" class="btn btn-outline" style="margin-left: 10px;">Subjects</a>
+    <a href="{% url 'grades' %}" class="btn btn-outline" style="margin-left: 10px;">Grades</a>
+</div>
+{% endblock content %}
